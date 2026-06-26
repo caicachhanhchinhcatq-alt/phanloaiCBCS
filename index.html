@@ -12,102 +12,129 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     
     <style>
-        body { background-color: #f1f5f9; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 10px; }
+        body { background-color: #f5f6f8; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 8px; color: #1e293b; }
         @media (min-width: 768px) { body { padding: 20px; } }
         
-        .title-app { color: #1e3a8a; font-weight: 800; text-align: center; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px; font-size: 1.3rem;}
-        @media (min-width: 768px) { .title-app { font-size: 1.75rem; } }
+        /* Tiêu đề ứng dụng tối ưu kích thước chữ trên điện thoại */
+        .title-app { color: #b91c1c; font-weight: 800; text-align: center; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 0.5px; font-size: 1.1rem; line-height: 1.3;}
+        @media (min-width: 768px) { .title-app { font-size: 1.6rem; margin-bottom: 25px; } }
         
-        .card-custom { background: white; padding: 15px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border: none; margin-bottom: 20px; }
+        /* Thẻ hiển thị màu nền trắng trang nhã, viền đỏ mảnh làm điểm nhấn */
+        .card-custom { background: #ffffff; padding: 12px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); border: 1px solid #e2e8f0; margin-bottom: 15px; }
+        @media (min-width: 768px) { .card-custom { padding: 20px; border-radius: 12px; margin-bottom: 20px; } }
         
-        .loading-text { text-align: center; font-size: 16px; font-style: italic; color: #4b5563; padding: 30px; }
+        .loading-text { text-align: center; font-size: 14px; font-style: italic; color: #64748b; padding: 20px; }
         
         /* Mã màu sắc tương ứng cho từng loại xếp hạng */
         .bg-empty { background-color: #f8fafc; color: #94a3b8; border: 1px dashed #cbd5e1; }
-        .bg-l1 { background-color: #d1e7dd; color: #0f5132; border: 1px solid #badbcc; font-weight: bold;}
-        .bg-l2 { background-color: #cfe2ff; color: #084298; border: 1px solid #b6d4fe; font-weight: bold;}
-        .bg-l3 { background-color: #fff3cd; color: #664d03; border: 1px solid #ffecb5; font-weight: bold;}
+        .bg-l1 { background-color: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; font-weight: bold;}
+        .bg-l2 { background-color: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; font-weight: bold;}
+        .bg-l3 { background-color: #fffbeb; color: #b45309; border: 1px solid #fde68a; font-weight: bold;}
         
-        /* Các phân loại chi tiết của Loại 4 */
-        .bg-l4-kl { background-color: #f8d7da; color: #842029; border: 1px solid #f5c2c7; font-weight: bold;}
-        .bg-l4-vp { background-color: #fce8e6; color: #a94442; border: 1px solid #fcd8d6; font-weight: bold;}
-        .bg-l4-ts { background-color: #fae8ff; color: #701a75; border: 1px solid #f5d0fe; font-weight: bold;}
-        .bg-l4-om { background-color: #fff7ed; color: #9a3412; border: 1px solid #ffedd5; font-weight: bold;}
+        /* Các phân loại chi tiết của Phân loại 4 */
+        .bg-l4-kl { background-color: #fff1f2; color: #be123c; border: 1px solid #fecdd3; font-weight: bold;}
+        .bg-l4-vp { background-color: #fff7ed; color: #c2410c; border: 1px solid #ffedd5; font-weight: bold;}
+        .bg-l4-ts { background-color: #fdf4ff; color: #a21caf; border: 1px solid #fae8ff; font-weight: bold;}
+        .bg-l4-om { background-color: #faf5ff; color: #7e22ce; border: 1px solid #f3e8ff; font-weight: bold;}
         
-        /* Layout Thẻ Cán Bộ (Quyển lịch) */
-        .officer-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); position: relative;}
-        .officer-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid #f1f5f9; padding-bottom: 15px; margin-bottom: 20px;}
-        .officer-name { font-size: 1.3rem; font-weight: 800; color: #1e293b; margin: 0; line-height: 1.2;}
-        .officer-role { font-size: 0.9rem; color: #64748b; margin-top: 6px; }
+        /* Layout Thẻ Cán Bộ (Quyển lịch) tối ưu cho Mobile */
+        .officer-card { background: #ffffff; border: 1px solid #f1f5f9; border-radius: 10px; padding: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); position: relative;}
+        @media (min-width: 768px) { .officer-card { padding: 20px; border-radius: 12px; } }
         
-        /* Mini Stats */
-        .mini-stats { display: flex; gap: 5px; margin-top: 8px;}
-        .mini-stat-badge { font-size: 0.75rem; padding: 3px 6px; border-radius: 4px; font-weight: bold;}
+        .officer-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid #f1f5f9; padding-bottom: 10px; margin-bottom: 12px;}
+        .officer-name { font-size: 1.05rem; font-weight: 800; color: #b91c1c; margin: 0; line-height: 1.2;}
+        @media (min-width: 768px) { .officer-name { font-size: 1.3rem; } }
         
-        /* Lưới Lịch (Calendar Grid) */
-        .calendar-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 15px;}
-        @media (max-width: 576px) { .calendar-grid { grid-template-columns: repeat(3, 1fr); } }
+        .officer-role { font-size: 0.8rem; color: #64748b; margin-top: 4px; }
+        @media (min-width: 768px) { .officer-role { font-size: 0.9rem; } }
+        
+        /* Mini Stats gọn gàng trên mobile */
+        .mini-stats { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px;}
+        .mini-stat-badge { font-size: 0.65rem; padding: 2px 4px; border-radius: 4px; font-weight: bold;}
+        @media (min-width: 768px) { .mini-stat-badge { font-size: 0.75rem; padding: 3px 6px; } }
+        
+        /* Lưới Lịch (Calendar Grid) - co giãn tốt trên màn hình nhỏ */
+        .calendar-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px;}
+        @media (max-width: 380px) { .calendar-grid { grid-template-columns: repeat(3, 1fr); gap: 4px; } }
+        @media (min-width: 768px) { .calendar-grid { gap: 10px; margin-bottom: 15px; } }
         
         .month-box { 
-            border-radius: 8px; padding: 10px 5px; text-align: center; cursor: pointer; 
+            border-radius: 6px; padding: 6px 2px; text-align: center; cursor: pointer; 
             transition: all 0.1s; display: flex; flex-direction: column; justify-content: center; align-items: center;
-            min-height: 65px; position: relative; overflow: hidden;
+            min-height: 52px; position: relative; overflow: hidden;
         }
+        @media (min-width: 768px) { .month-box { min-height: 65px; border-radius: 8px; padding: 10px 5px; } }
         .month-box:active { transform: scale(0.95); }
-        .month-box:hover::after { content: ''; position: absolute; top:0; left:0; right:0; bottom:0; background: rgba(0,0,0,0.05); }
-        .month-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.8; margin-bottom: 2px;}
-        .month-value { font-size: 1.1rem; }
+        .month-box:hover::after { content: ''; position: absolute; top:0; left:0; right:0; bottom:0; background: rgba(0,0,0,0.04); }
         
-        .input-hint { text-align: center; font-size: 0.8rem; color: #0d6efd; font-weight: 600; margin-bottom: 15px; font-style: italic; background: #e0f2fe; padding: 5px; border-radius: 5px;}
+        .month-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.3px; opacity: 0.8; margin-bottom: 1px;}
+        @media (min-width: 768px) { .month-label { font-size: 0.75rem; margin-bottom: 2px; } }
         
-        /* Bộ lọc Đơn vị */
-        .filter-section { background: linear-gradient(to right, #1e3a8a, #3b82f6); padding: 15px; border-radius: 10px; color: white; margin-bottom: 20px;}
-        .filter-section label { font-weight: 600; margin-bottom: 5px; font-size: 0.9rem;}
+        .month-value { font-size: 0.9rem; }
+        @media (min-width: 768px) { .month-value { font-size: 1.1rem; } }
+        
+        .input-hint { text-align: center; font-size: 0.7rem; color: #b91c1c; font-weight: 600; margin-bottom: 10px; font-style: italic; background: #fef2f2; padding: 4px; border-radius: 4px;}
+        @media (min-width: 768px) { .input-hint { font-size: 0.8rem; margin-bottom: 15px; padding: 5px; } }
+        
+        /* Bộ lọc Đơn vị tông màu Đỏ Đô sang trọng */
+        .filter-section { background: linear-gradient(135deg, #991b1b, #dc2626); padding: 12px; border-radius: 8px; color: white; margin-bottom: 15px;}
+        @media (min-width: 768px) { .filter-section { padding: 15px; border-radius: 10px; margin-bottom: 20px; } }
+        .filter-section label { font-weight: 600; margin-bottom: 4px; font-size: 0.8rem;}
+        @media (min-width: 768px) { .filter-section label { font-size: 0.9rem; margin-bottom: 5px; } }
+        
+        /* Đè lại độ lớn select và input tìm kiếm trên điện thoại */
+        .form-select-custom, .form-control-custom { font-size: 0.85rem !important; padding: 6px 10px !important; }
+        @media (min-width: 768px) { 
+            .form-select-custom { font-size: 1rem !important; padding: 10px 15px !important; }
+            .form-control-custom { font-size: 1rem !important; padding: 10px 15px !important; }
+        }
         
         /* Biểu đồ */
         .chart-wrapper { width: 100%; overflow-y: auto; overflow-x: hidden; padding-right: 5px;}
-        .chart-container { position: relative; width: 100%; min-height: 300px; }
+        .chart-container { position: relative; width: 100%; min-height: 250px; }
         
         /* List chọn loại trong Modal */
-        .list-group-item-action { cursor: pointer; font-weight: 600; }
+        .list-group-item-action { cursor: pointer; font-weight: 600; font-size: 0.85rem; padding: 8px 12px; }
+        @media (min-width: 768px) { .list-group-item-action { font-size: 0.95rem; padding: 12px; } }
         
         /* Empty State */
-        .empty-state { text-align: center; padding: 40px 20px; background: white; border-radius: 12px; border: 2px dashed #cbd5e1; color: #64748b;}
+        .empty-state { text-align: center; padding: 25px 15px; background: white; border-radius: 10px; border: 2px dashed #cbd5e1; color: #64748b;}
+        @media (min-width: 768px) { .empty-state { padding: 40px 20px; border-radius: 12px; } }
         
-        /* Datalist Styling */
-        input[list]::-webkit-calendar-picker-indicator {
-            cursor: pointer; opacity: 0.6; transition: 0.2s;
-        }
-        input[list]:hover::-webkit-calendar-picker-indicator { opacity: 1; }
-
+        /* Nút màu đỏ thương hiệu */
+        .btn-brand-red { background-color: #b91c1c; color: white; font-weight: bold; border: none; }
+        .btn-brand-red:hover { background-color: #991b1b; color: white; }
+        .btn-brand-red:active { background-color: #7f1d1d; color: white; }
+        
         /* Footer */
-        .footer-copyright { font-size: 0.85rem; color: #6c757d; margin-top: 30px; border-top: 1px solid #e2e8f0; padding-top: 15px; }
+        .footer-copyright { font-size: 0.75rem; color: #64748b; margin-top: 20px; border-top: 1px solid #e2e8f0; padding-top: 12px; }
+        @media (min-width: 768px) { .footer-copyright { font-size: 0.85rem; margin-top: 30px; padding-top: 15px; } }
     </style>
 </head>
 <body>
 
-    <div class="container-fluid max-w-7xl mx-auto" style="max-width: 1400px;">
+    <div class="container-fluid max-w-7xl mx-auto" style="max-width: 1400px; padding-left: 4px; padding-right: 4px;">
         <h3 class="title-app">📋 PHẦN MỀM THEO DÕI XẾP LOẠI CBCS</h3>
         
         <!-- BỘ LỌC ĐƠN VỊ & NÚT THÊM -->
-        <div class="filter-section shadow-sm d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+        <div class="filter-section shadow-sm d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2">
             <div class="flex-grow-1 w-100">
                 <label for="dropdownDonVi"><i class="bi bi-diagram-3-fill"></i> Xem danh sách theo Đơn vị / Đội / Tổ:</label>
-                <select class="form-select form-select-lg fw-bold text-primary" id="dropdownDonVi" onchange="renderAppUI()">
+                <select class="form-select form-select-custom fw-bold text-danger" id="dropdownDonVi" onchange="renderAppUI()">
                     <option value="all">⏳ Đang tải danh sách đơn vị...</option>
                 </select>
             </div>
-            <div class="text-md-end text-center mt-2 mt-md-0 w-100" style="min-width: 200px;">
+            <div class="text-md-end text-center mt-1 mt-md-0 w-100" style="min-width: 150px; max-width: 250px;">
                 <label class="d-none d-md-block">&nbsp;</label>
-                <button class="btn btn-light fw-bold text-primary w-100" onclick="moModalThemCanBo()">
+                <button class="btn btn-light fw-bold text-danger w-100 py-1 py-md-2" style="font-size: 0.85rem;" onclick="moModalThemCanBo()">
                     <i class="bi bi-person-plus-fill"></i> Thêm CBCS mới
                 </button>
             </div>
         </div>
         
         <div id="loader" class="loading-text">
-            <div class="spinner-border text-primary me-2" role="status"></div>
-            Đang tải và đồng bộ dữ liệu hệ thống...
+            <div class="spinner-border text-danger me-2" role="status" style="width: 1.5rem; height: 1.5rem;"></div>
+            Đang tải dữ liệu xếp loại...
         </div>
 
         <div id="mainContent" class="d-none">
@@ -115,9 +142,9 @@
             <div class="row">
                 <!-- CỘT TRÁI: BIỂU ĐỒ -->
                 <div class="col-xl-6">
-                    <div class="card-custom h-100">
-                        <h5 class="fw-bold text-dark mb-2"><i class="bi bi-bar-chart-steps text-primary"></i> Biểu đồ Tiến độ Xếp loại</h5>
-                        <p class="text-muted small mb-3" id="txtGiaiDoanBieuDo"><i class="bi bi-info-circle"></i> Đang hiển thị kết quả tích lũy từ T12/2025 đến tháng hiện tại.</p>
+                    <div class="card-custom">
+                        <h5 class="fw-bold text-dark mb-1" style="font-size: 0.95rem;"><i class="bi bi-bar-chart-steps text-danger"></i> Biểu đồ Tiến độ Xếp loại</h5>
+                        <p class="text-muted mb-2" id="txtGiaiDoanBieuDo" style="font-size: 0.7rem;"><i class="bi bi-info-circle"></i> Đang hiển thị kết quả tích lũy.</p>
                         <div class="chart-wrapper">
                             <div class="chart-container" id="chartBox">
                                 <canvas id="overviewChart"></canvas>
@@ -127,27 +154,27 @@
                 </div>
 
                 <!-- CỘT PHẢI: KHU VỰC NHẬP ĐIỂM -->
-                <div class="col-xl-6 mt-3 mt-xl-0">
-                    <div class="card-custom bg-light border border-primary h-100">
-                        <h5 class="fw-bold text-primary mb-3"><i class="bi bi-person-vcard"></i> Hồ sơ Đánh giá & Cập nhật</h5>
+                <div class="col-xl-6 mt-1 mt-xl-0">
+                    <div class="card-custom bg-white border border-danger">
+                        <h5 class="fw-bold text-danger mb-2" style="font-size: 0.95rem;"><i class="bi bi-person-vcard"></i> Hồ sơ Đánh giá & Cập nhật</h5>
                         
                         <!-- Ô TÌM KIẾM CÁN BỘ -->
-                        <div class="search-box mb-3">
-                            <label class="fw-bold small text-muted mb-1">Chọn cán bộ để điền kết quả tháng:</label>
+                        <div class="search-box mb-2">
+                            <label class="fw-bold text-muted mb-1" style="font-size: 0.75rem;">Chọn cán bộ để điền kết quả tháng:</label>
                             <div class="input-group shadow-sm">
-                                <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-primary"></i></span>
-                                <input type="text" class="form-control form-control-lg border-start-0 ps-0 fw-bold text-primary" id="searchName" list="officerNamesList" placeholder="Gõ chọn tên cán bộ (VD: Khánh)..." onchange="onSelectOfficer()">
+                                <span class="input-group-text bg-white border-end-0 py-1 px-2"><i class="bi bi-search text-danger" style="font-size: 0.85rem;"></i></span>
+                                <input type="text" class="form-control form-control-custom border-start-0 ps-0 fw-bold text-danger" id="searchName" list="officerNamesList" placeholder="Gõ tìm tên cán bộ..." onchange="onSelectOfficer()">
                                 <datalist id="officerNamesList"></datalist>
-                                <button class="btn btn-primary" type="button" onclick="onSelectOfficer()"><i class="bi bi-arrow-right-circle"></i> Hiện</button>
+                                <button class="btn btn-brand-red px-2 py-1" style="font-size: 0.8rem;" type="button" onclick="onSelectOfficer()"><i class="bi bi-arrow-right-circle"></i> Hiện</button>
                             </div>
                         </div>
 
                         <!-- KHU VỰC HIỂN THỊ THẺ -->
                         <div id="singleOfficerCardContainer">
                             <div class="empty-state">
-                                <i class="bi bi-hand-index-thumb" style="font-size: 3rem;"></i>
-                                <h6 class="mt-3 fw-bold">Chưa chọn Cán bộ</h6>
-                                <p class="mb-0 small">Vui lòng chọn tên cán bộ ở ô tìm kiếm phía trên để hiển thị bảng nhập phân loại hằng tháng.</p>
+                                <i class="bi bi-hand-index-thumb" style="font-size: 2rem;"></i>
+                                <h6 class="mt-2 fw-bold" style="font-size: 0.85rem;">Chưa chọn Cán bộ</h6>
+                                <p class="mb-0 small" style="font-size: 0.75rem;">Chọn tên cán bộ ở thanh tìm kiếm để tiến hành chấm phân loại hằng tháng.</p>
                             </div>
                         </div>
                     </div>
@@ -155,31 +182,31 @@
             </div>
 
             <!-- CHÚ THÍCH BẢO TỒN NGUYÊN VẸN -->
-            <div class="alert alert-light border py-3 mt-4 mb-3 shadow-sm" style="font-size: 0.85rem;">
-                <strong class="mb-3 d-block fs-6"><i class="bi bi-info-circle-fill text-primary"></i> Chú thích mã phân loại:</strong> 
-                <div class="row g-3">
-                    <div class="col-12 pb-2 border-bottom">
+            <div class="alert alert-light border py-2 mt-3 mb-2 shadow-sm" style="font-size: 0.75rem;">
+                <strong class="mb-2 d-block text-danger" style="font-size: 0.8rem;"><i class="bi bi-info-circle-fill"></i> Chú thích mã phân loại:</strong> 
+                <div class="row g-2">
+                    <div class="col-12 pb-1 border-bottom">
                         <span class="badge bg-l1 text-dark mx-1">1</span> Xuất sắc
-                        <span class="badge bg-l2 text-dark mx-1 ms-3">2</span> Tốt
-                        <span class="badge bg-l3 text-dark mx-1 ms-3">3</span> Hoàn thành
+                        <span class="badge bg-l2 text-dark mx-1 ms-2">2</span> Tốt
+                        <span class="badge bg-l3 text-dark mx-1 ms-2">3</span> Hoàn thành
                     </div>
-                    <div class="col-md-6 mt-3">
-                        <div class="d-flex mb-2 align-items-start">
-                            <span class="badge bg-l4-kl text-dark me-2 mt-1" style="min-width: 55px;">4-KL</span> 
+                    <div class="col-md-6 mt-2">
+                        <div class="d-flex mb-1 align-items-start">
+                            <span class="badge bg-l4-kl text-dark me-2 mt-0.5" style="min-width: 45px;">4-KL</span> 
                             <span>Do kỷ luật.</span>
                         </div>
-                        <div class="d-flex mb-2 align-items-start">
-                            <span class="badge bg-l4-vp text-dark me-2 mt-1" style="min-width: 55px;">4-VP</span> 
+                        <div class="d-flex mb-1 align-items-start">
+                            <span class="badge bg-l4-vp text-dark me-2 mt-0.5" style="min-width: 45px;">4-VP</span> 
                             <span>Do vi phạm nhưng không đến mức bị kỷ luật.</span>
                         </div>
                     </div>
-                    <div class="col-md-6 mt-3 mt-md-3">
-                        <div class="d-flex mb-2 align-items-start">
-                            <span class="badge bg-l4-ts text-dark me-2 mt-1" style="min-width: 55px;">4-TS</span> 
+                    <div class="col-md-6 mt-1 mt-md-2">
+                        <div class="d-flex mb-1 align-items-start">
+                            <span class="badge bg-l4-ts text-dark me-2 mt-0.5" style="min-width: 45px;">4-TS</span> 
                             <span>Do nghỉ thai sản (ngoài chế độ) trên 2/3 thời gian làm việc trong tháng.</span>
                         </div>
-                        <div class="d-flex mb-2 align-items-start">
-                            <span class="badge bg-l4-om text-dark me-2 mt-1" style="min-width: 55px;">4-OM</span> 
+                        <div class="d-flex mb-1 align-items-start">
+                            <span class="badge bg-l4-om text-dark me-2 mt-0.5" style="min-width: 45px;">4-OM</span> 
                             <span>Do nghỉ ốm trên 2/3 thời gian làm việc trong tháng.</span>
                         </div>
                     </div>
@@ -190,7 +217,7 @@
 
         <!-- FOOTER -->
         <div class="footer-copyright text-center py-2">
-            <p class="mb-1 fw-bold">Tác giả: Nguyễn Việt Khánh - PV01 Tuyên Quang | Version 2.3 (Smart Input & Fix Gap)</p>
+            <p class="mb-1 fw-bold text-danger">Tác giả: Nguyễn Việt Khánh - PV01 Tuyên Quang | Version 2.4 (Crimson & Pure Red style)</p>
             <p class="mb-0">Hỗ trợ: 0328.833.388 (Zalo) | caicachhanhchinhcatq@gmail.com</p>
         </div>
     </div>
@@ -198,27 +225,27 @@
     <!-- MODAL CHỌN LOẠI HẰNG THÁNG -->
     <div class="modal fade" id="modalChonLoai" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-sm">
-            <div class="modal-content">
-                <div class="modal-header bg-light">
+            <div class="modal-content" style="border-radius: 8px;">
+                <div class="modal-header bg-light py-2">
                     <div>
-                        <h6 class="modal-title fw-bold text-primary" id="titleChonLoaiThang">Cập nhật kết quả</h6>
-                        <small class="text-muted fw-bold" id="titleChonLoaiTen">Đ/c Nguyễn Văn A</small>
+                        <h6 class="modal-title fw-bold text-danger mb-0" style="font-size: 0.85rem;" id="titleChonLoaiThang">Cập nhật kết quả</h6>
+                        <small class="text-muted fw-bold" style="font-size: 0.75rem;" id="titleChonLoaiTen">Nguyễn Văn A</small>
                     </div>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="font-size: 0.75rem;"></button>
                 </div>
                 <div class="modal-body p-2">
                     <div class="list-group list-group-flush">
                         <button class="list-group-item list-group-item-action bg-l1 mb-1 rounded" onclick="chonGiaTriThang('1')">Phân loại 1 (Xuất sắc)</button>
                         <button class="list-group-item list-group-item-action bg-l2 mb-1 rounded" onclick="chonGiaTriThang('2')">Phân loại 2 (Tốt)</button>
-                        <button class="list-group-item list-group-item-action bg-l3 mb-1 rounded" onclick="chonGiaTriThang('3')">Phân loại 3 (Hoàn thành Nhiệm vụ)</button>
+                        <button class="list-group-item list-group-item-action bg-l3 mb-1 rounded" onclick="chonGiaTriThang('3')">Phân loại 3 (Hoàn thành)</button>
                         
-                        <div class="fw-bold mt-2 mb-1 px-2 text-danger small">Nhóm Không Hoàn Thành (Phân loại 4)</div>
+                        <div class="fw-bold mt-1 mb-1 px-1 text-danger" style="font-size: 0.7rem;">Nhóm Không Hoàn Thành (Phân loại 4)</div>
                         <button class="list-group-item list-group-item-action bg-l4-kl mb-1 rounded" onclick="chonGiaTriThang('4 - KL')">4 - KL (Bị kỷ luật)</button>
-                        <button class="list-group-item list-group-item-action bg-l4-vp mb-1 rounded" onclick="chonGiaTriThang('4 - VP')">4 - VP (Vi phạm lỗi chủ quan)</button>
+                        <button class="list-group-item list-group-item-action bg-l4-vp mb-1 rounded" onclick="chonGiaTriThang('4 - VP')">4 - VP (Vi phạm chưa kỷ luật)</button>
                         <button class="list-group-item list-group-item-action bg-l4-ts mb-1 rounded" onclick="chonGiaTriThang('4 - TS')">4 - TS (Nghỉ thai sản)</button>
                         <button class="list-group-item list-group-item-action bg-l4-om mb-1 rounded" onclick="chonGiaTriThang('4 - OM')">4 - OM (Nghỉ ốm dài ngày)</button>
                         
-                        <div class="fw-bold mt-2 mb-1 px-2 text-secondary small">Tác vụ khác</div>
+                        <div class="fw-bold mt-1 mb-1 px-1 text-secondary" style="font-size: 0.7rem;">Thao tác khác</div>
                         <button class="list-group-item list-group-item-action bg-empty rounded" onclick="chonGiaTriThang('')"><i class="bi bi-eraser-fill"></i> Xóa kết quả (Để trống)</button>
                     </div>
                 </div>
@@ -228,13 +255,13 @@
 
     <!-- POPUP XEM PHƯƠNG HƯỚNG CÁ NHÂN -->
     <div class="modal fade" id="popupPhuongHuong" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content" style="border-radius: 12px; overflow: hidden;">
-                <div class="modal-header bg-primary text-white">
-                    <h5 class="modal-title fw-bold" id="txtModalHeader">🎯 PHƯƠNG HƯỚNG PHẤN ĐẤU THI ĐUA</h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        <div class="modal-dialog modal-md modal-dialog-centered">
+            <div class="modal-content" style="border-radius: 10px; overflow: hidden; border: 1px solid #b91c1c;">
+                <div class="modal-header bg-danger text-white py-2">
+                    <h6 class="modal-title fw-bold" id="txtModalHeader" style="font-size: 0.9rem;">🎯 PHƯƠNG HƯỚNG PHẤN ĐẤU THI ĐUA</h6>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close" style="font-size: 0.75rem;"></button>
                 </div>
-                <div class="modal-body p-4" id="txtModalBody"></div>
+                <div class="modal-body p-3" id="txtModalBody" style="font-size: 0.8rem; line-height: 1.5;"></div>
             </div>
         </div>
     </div>
@@ -242,51 +269,50 @@
     <!-- MODAL THÊM / SỬA THÔNG TIN CÁN BỘ (SMART FORM) -->
     <div class="modal fade" id="modalFormCanBo" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header bg-dark text-white">
-                    <h5 class="modal-title fw-bold" id="formCanBoTitle">Thêm Cán Bộ Mới</h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            <div class="modal-content" style="border-radius: 10px;">
+                <div class="modal-header bg-dark text-white py-2">
+                    <h6 class="modal-title fw-bold" id="formCanBoTitle" style="font-size: 0.9rem;">Thêm Cán Bộ Mới</h6>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close" style="font-size: 0.75rem;"></button>
                 </div>
-                <div class="modal-body">
-                    <!-- Đã thêm class needs-validation và novalidate để tự xử lý lỗi -->
+                <div class="modal-body p-3" style="font-size: 0.85rem;">
                     <form id="frmCanBo" class="needs-validation" novalidate>
                         <input type="hidden" id="formIndexDong">
                         
-                        <div class="mb-3 position-relative">
-                            <label class="form-label fw-bold">Họ và tên cán bộ <span class="text-danger">*</span></label>
-                            <input type="text" class="form-control" id="formTen" required placeholder="Nhập họ và tên đầy đủ...">
-                            <div class="invalid-feedback">Vui lòng nhập Họ và tên cán bộ.</div>
+                        <div class="mb-2 position-relative">
+                            <label class="form-label fw-bold mb-1">Họ và tên cán bộ <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control form-control-sm" id="formTen" required placeholder="Nhập họ và tên đầy đủ...">
+                            <div class="invalid-feedback" style="font-size: 0.7rem;">Vui lòng nhập Họ và tên cán bộ.</div>
                         </div>
-                        <div class="mb-3 position-relative">
-                            <label class="form-label fw-bold">Chức vụ <span class="text-danger">*</span></label>
-                            <input type="text" class="form-control" id="formChucVu" required placeholder="Ví dụ: Đội trưởng, Cán bộ, CSKV...">
-                            <div class="invalid-feedback">Vui lòng nhập Chức vụ (VD: Cán bộ).</div>
+                        <div class="mb-2 position-relative">
+                            <label class="form-label fw-bold mb-1">Chức vụ <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control form-control-sm" id="formChucVu" required placeholder="Ví dụ: Đội trưởng, Cán bộ, CSKV...">
+                            <div class="invalid-feedback" style="font-size: 0.7rem;">Vui lòng nhập Chức vụ.</div>
                         </div>
                         
-                        <hr class="text-muted">
-                        <p class="fw-bold text-primary mb-3"><i class="bi bi-building"></i> Thông tin Đơn vị công tác</p>
+                        <hr class="text-muted my-2">
+                        <p class="fw-bold text-danger mb-1"><i class="bi bi-building"></i> Thông tin Đơn vị công tác</p>
                         
-                        <div class="alert alert-secondary py-2 small mb-3">
-                            <i class="bi bi-lightbulb-fill text-warning"></i> Bấm vào biểu tượng mũi tên ở ô trống để xem <b>danh sách gợi ý</b> đã có sẵn.
+                        <div class="alert alert-secondary py-1 px-2 mb-2" style="font-size: 0.7rem;">
+                            <i class="bi bi-lightbulb-fill text-warning"></i> Bấm biểu tượng mũi tên để xem gợi ý đơn vị sẵn có.
                         </div>
 
-                        <div class="mb-3 position-relative">
-                            <label class="form-label fw-bold">Đơn vị <span class="text-danger">*</span></label>
-                            <input class="form-control fw-bold text-primary" list="listDonVi" id="formDonViChinh" required placeholder="Chọn Đơn vị hoặc gõ mới (VD: PV01)..." onchange="capNhatGoiYDoiTo(true)">
+                        <div class="mb-2 position-relative">
+                            <label class="form-label fw-bold mb-1">Đơn vị <span class="text-danger">*</span></label>
+                            <input class="form-control form-control-sm fw-bold text-danger" list="listDonVi" id="formDonViChinh" required placeholder="Chọn Đơn vị hoặc nhập mới (VD: PV01)..." onchange="capNhatGoiYDoiTo(true)">
                             <datalist id="listDonVi"></datalist>
-                            <div class="invalid-feedback">Đây là thông tin bắt buộc. Vui lòng chọn hoặc nhập tên Đơn vị.</div>
+                            <div class="invalid-feedback" style="font-size: 0.7rem;">Thông tin bắt buộc. Hãy chọn hoặc nhập tên Đơn vị.</div>
                         </div>
 
-                        <div class="mb-3 position-relative">
-                            <label class="form-label fw-bold">Đội / Tổ trực thuộc <span class="text-danger">*</span></label>
-                            <input class="form-control fw-bold text-primary" list="listDoiTo" id="formDoiTo" required placeholder="Chọn Đội/Tổ (Nhập '-' hoặc 'Không' nếu không có)">
+                        <div class="mb-2 position-relative">
+                            <label class="form-label fw-bold mb-1">Đội / Tổ trực thuộc <span class="text-danger">*</span></label>
+                            <input class="form-control form-control-sm fw-bold text-danger" list="listDoiTo" id="formDoiTo" required placeholder="Nhập '-' hoặc 'Không' nếu không có đội/tổ">
                             <datalist id="listDoiTo"></datalist>
-                            <div class="invalid-feedback">Vui lòng nhập Đội/Tổ. Nếu thuộc biên chế trực tiếp của Đơn vị, hãy gõ dấu "-" hoặc "Không".</div>
+                            <div class="invalid-feedback" style="font-size: 0.7rem;">Vui lòng nhập Đội/Tổ (hoặc nhập dấu '-').</div>
                         </div>
 
-                        <div class="text-end mt-4">
-                            <button type="button" class="btn btn-secondary fw-bold" data-bs-dismiss="modal">Hủy</button>
-                            <button type="submit" class="btn btn-success fw-bold" id="btnSaveForm"><i class="bi bi-save-fill"></i> Lưu Dữ Liệu</button>
+                        <div class="text-end mt-3">
+                            <button type="button" class="btn btn-secondary btn-sm fw-bold" data-bs-dismiss="modal">Hủy</button>
+                            <button type="submit" class="btn btn-brand-red btn-sm fw-bold" id="btnSaveForm"><i class="bi bi-save-fill"></i> Lưu Dữ Liệu</button>
                         </div>
                     </form>
                 </div>
@@ -298,7 +324,7 @@
     <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1100">
         <div id="toastLuu" class="toast align-items-center text-white bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
             <div class="d-flex">
-                <div class="toast-body fw-bold" id="toastText">Đang lưu dữ liệu...</div>
+                <div class="toast-body fw-bold" style="font-size: 0.8rem;" id="toastText">Đang lưu dữ liệu...</div>
                 <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
             </div>
         </div>
@@ -307,7 +333,6 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     
     <script>
-        // BẠN ĐỪNG QUÊN THAY URL WEB APP NÀY THÀNH URL CỦA BẠN SAU KHI DEPLOY CODE.GS MỚI
         const API_URL = "https://script.google.com/macros/s/AKfycbw92MO9kXA0lqSe7PjVGA2kfsodZufdl-pDa7b6Qi-MtQeZZ63A7_59H3o36zo7cJwf/exec";
         
         let globalData = []; 
@@ -326,11 +351,11 @@
             document.getElementById("frmCanBo").addEventListener("submit", function(e) {
                 e.preventDefault();
                 if (!this.checkValidity()) {
-                    e.stopPropagation(); // Dừng nếu chưa điền đủ
-                    this.classList.add('was-validated'); // Hiển thị màu đỏ báo lỗi
+                    e.stopPropagation();
+                    this.classList.add('was-validated');
                     return;
                 }
-                luuThongTinHanhChinh(); // Nếu OK thì mới lưu
+                luuThongTinHanhChinh();
             });
         });
 
@@ -340,7 +365,7 @@
                 .then(data => {
                     globalData = data;
                     capNhatDanhSachDonVi();
-                    capNhatDanhSachGoiYChung(); // Cập nhật datalist tự động gợi ý
+                    capNhatDanhSachGoiYChung();
                     renderAppUI();
                 })
                 .catch(error => {
@@ -348,14 +373,13 @@
                 });
         }
 
-        // Tự động quét và gom nhóm các Đơn vị (Dùng cho Bộ lọc trang chủ)
         function capNhatDanhSachDonVi() {
             let donVis = new Set();
             globalData.forEach((row, index) => {
-                if (index === 0) return; // Bỏ qua dòng tiêu đề
+                if (index === 0) return; // BỎ QUA dòng tiêu đề "Họ và tên" của Google Sheet
                 let ten = row[1];
-                let doiTo = row[3] ? row[3].toString().trim() : ""; // Cột D
-                let donVi = row[4] ? row[4].toString().trim() : ""; // Cột E
+                let doiTo = row[3] ? row[3].toString().trim() : ""; 
+                let donVi = row[4] ? row[4].toString().trim() : ""; 
                 
                 if (ten && donVi) {
                     let combined = doiTo !== "" && doiTo !== "-" && doiTo.toLowerCase() !== "không" 
@@ -380,11 +404,10 @@
             }
         }
 
-        /* --- TÍNH NĂNG SMART INPUT (GỢI Ý) --- */
         function capNhatDanhSachGoiYChung() {
             let donViSet = new Set();
             globalData.forEach((row, index) => {
-                if (index === 0) return; // Bỏ qua dòng tiêu đề
+                if (index === 0) return; // BỎ QUA tiêu đề
                 if (row[4]) donViSet.add(row[4].toString().trim());
             });
             let dlDonVi = document.getElementById("listDonVi");
@@ -396,11 +419,11 @@
 
         function capNhatGoiYDoiTo(xoaGiaTriCu = false) {
             let dvChon = document.getElementById("formDonViChinh").value.trim();
-            if(xoaGiaTriCu) document.getElementById("formDoiTo").value = ""; // Xóa Đội/tổ cũ khi đổi Đơn vị
+            if(xoaGiaTriCu) document.getElementById("formDoiTo").value = "";
             
             let doiToSet = new Set();
             globalData.forEach((row, index) => {
-                if (index === 0) return; // Bỏ qua dòng tiêu đề
+                if (index === 0) return; // BỎ QUA tiêu đề
                 let donViCuaRow = row[4] ? row[4].toString().trim() : "";
                 let doiToCuaRow = row[3] ? row[3].toString().trim() : "";
                 if (donViCuaRow === dvChon && doiToCuaRow && doiToCuaRow !== "-" && doiToCuaRow.toLowerCase() !== "không") {
@@ -409,14 +432,12 @@
             });
             
             let dlDoiTo = document.getElementById("listDoiTo");
-            dlDoiTo.innerHTML = `<option value="-">`; // Luôn có tùy chọn dấu -
+            dlDoiTo.innerHTML = `<option value="-">`;
             Array.from(doiToSet).sort().forEach(dt => {
                 dlDoiTo.innerHTML += `<option value="${dt}">`;
             });
         }
-        /* ----------------------------------- */
 
-        // Render UI bộ lọc
         function renderAppUI() {
             document.getElementById("loader").classList.add("d-none");
             document.getElementById("mainContent").classList.remove("d-none");
@@ -427,8 +448,8 @@
             let datalistHTML = "";
 
             globalData.forEach((row, index) => {
-                if (index === 0) return; // Bỏ qua dòng tiêu đề
-                if (!row[1]) return; // Bỏ dòng trống
+                if (index === 0) return; // BỎ QUA dòng "Họ và tên" dòng tiêu đề
+                if (!row[1] || row[1].toString().trim() === "Họ và tên") return; 
                 
                 let doiTo = row[3] ? row[3].toString().trim() : "";
                 let donVi = row[4] ? row[4].toString().trim() : "";
@@ -442,7 +463,6 @@
                 }
             });
 
-            // Cập nhật ô Search
             let datalist = document.getElementById("officerNamesList");
             if(datalist) datalist.innerHTML = datalistHTML;
             document.getElementById("searchName").value = ""; 
@@ -451,10 +471,9 @@
             veBieuDoThongKeCaNhan(filteredData);
         }
 
-        // Hàm xử lý khi gõ/chọn tên trong ô tìm kiếm
         function onSelectOfficer() {
             let val = document.getElementById("searchName").value.trim();
-            if(!val) {
+            if(!val || val === "Họ và tên") {
                 renderEmptyState();
                 veBieuDoThongKeCaNhan(filteredData);
                 return;
@@ -470,13 +489,12 @@
             }
         }
 
-        // Hiển thị trạng thái "Chưa chọn ai"
         function renderEmptyState() {
             document.getElementById("singleOfficerCardContainer").innerHTML = `
                 <div class="empty-state">
-                    <i class="bi bi-hand-index-thumb" style="font-size: 3rem;"></i>
-                    <h6 class="mt-3 fw-bold text-primary">Chưa chọn Cán bộ</h6>
-                    <p class="mb-0 small">Vui lòng nhập hoặc chọn tên cán bộ ở ô tìm kiếm phía trên để điền kết quả.</p>
+                    <i class="bi bi-hand-index-thumb" style="font-size: 2rem; color: #b91c1c;"></i>
+                    <h6 class="mt-2 fw-bold text-danger" style="font-size: 0.85rem;">Chưa chọn Cán bộ</h6>
+                    <p class="mb-0 small" style="font-size: 0.75rem;">Gõ chọn tên cán bộ ở ô tìm kiếm để điền kết quả.</p>
                 </div>
             `;
         }
@@ -494,7 +512,6 @@
             return "bg-empty";
         }
 
-        // Render Duy nhất 1 thẻ Cán bộ
         function renderSingleCard(row) {
             let originalIndex = row.originalIndex;
             let ten = row[1] || "Chưa có tên";
@@ -531,7 +548,7 @@
                 <div class="officer-card">
                     <div class="officer-header">
                         <div>
-                            <h4 class="officer-name text-primary"><i class="bi bi-person-fill"></i> ${ten}</h4>
+                            <h4 class="officer-name"><i class="bi bi-person-fill"></i> ${ten}</h4>
                             <div class="officer-role fw-bold">${chucVu} <span class="fw-normal">| ${thongTinNoiLamViec}</span></div>
                             <div class="mini-stats">
                                 <span class="mini-stat-badge bg-l1 border border-success text-dark">PL1: ${countL1}</span>
@@ -540,15 +557,15 @@
                                 ${countL4 > 0 ? `<span class="mini-stat-badge bg-danger text-white border border-danger">PL4: ${countL4}</span>` : ''}
                             </div>
                         </div>
-                        <button class="btn btn-sm btn-light text-primary border" onclick="moModalSuaCanBo(${originalIndex})" title="Sửa thông tin cá nhân"><i class="bi bi-pencil-fill"></i></button>
+                        <button class="btn btn-sm btn-light text-danger border" style="padding: 2px 6px; font-size: 0.75rem;" onclick="moModalSuaCanBo(${originalIndex})" title="Sửa thông tin cá nhân"><i class="bi bi-pencil-fill"></i></button>
                     </div>
                     
-                    <div class="input-hint"><i class="bi bi-pencil-square"></i> Bấm vào ô tháng tương ứng để cập nhật phân loại</div>
+                    <div class="input-hint"><i class="bi bi-pencil-square"></i> Bấm ô tháng để xếp phân loại hằng tháng</div>
                     
                     <div class="calendar-grid">
                         ${htmlMonths}
                     </div>
-                    <button class="btn btn-primary w-100 fw-bold shadow-sm mt-2" onclick="tinhVaHienThiPhuongHuong(${originalIndex})">
+                    <button class="btn btn-brand-red w-100 fw-bold shadow-sm py-1.5" style="font-size: 0.8rem;" onclick="tinhVaHienThiPhuongHuong(${originalIndex})">
                         <i class="bi bi-graph-up-arrow"></i> Xem Dự Báo Thi Đua Cả Năm
                     </button>
                 </div>
@@ -633,7 +650,7 @@
                 dsL4.push(c4);
             });
 
-            let dynamicHeight = Math.max(250, labels.length * 45 + 50);
+            let dynamicHeight = Math.max(200, labels.length * 35 + 50);
             document.getElementById('chartBox').style.height = dynamicHeight + 'px';
 
             let thangHienThiText = currMonth === 12 ? "T12" : "T" + currMonth;
@@ -646,10 +663,10 @@
                 data: {
                     labels: labels, 
                     datasets: [
-                        { label: 'Phân loại 1', data: dsL1, backgroundColor: '#20c997', stack: 'Stack 0' },
-                        { label: 'Phân loại 2', data: dsL2, backgroundColor: '#0d6efd', stack: 'Stack 0' },
-                        { label: 'Phân loại 3', data: dsL3, backgroundColor: '#ffc107', stack: 'Stack 0' },
-                        { label: 'Phân loại 4', data: dsL4, backgroundColor: '#dc3545', stack: 'Stack 0' }
+                        { label: 'PL1 (Xuất sắc)', data: dsL1, backgroundColor: '#10b981', stack: 'Stack 0' },
+                        { label: 'PL2 (Tốt)', data: dsL2, backgroundColor: '#3b82f6', stack: 'Stack 0' },
+                        { label: 'PL3 (Hoàn thành)', data: dsL3, backgroundColor: '#f59e0b', stack: 'Stack 0' },
+                        { label: 'PL4 (Chưa HT)', data: dsL4, backgroundColor: '#ef4444', stack: 'Stack 0' }
                     ]
                 },
                 options: {
@@ -657,7 +674,13 @@
                     responsive: true,
                     maintainAspectRatio: false, 
                     plugins: {
-                        legend: { position: 'top' },
+                        legend: { 
+                            position: 'top',
+                            labels: {
+                                boxWidth: 10,
+                                font: { size: 9 }
+                            }
+                        },
                         tooltip: {
                             callbacks: {
                                 label: function(context) {
@@ -670,22 +693,21 @@
                         }
                     },
                     scales: {
-                        x: { stacked: true, ticks: { stepSize: 1 } },
-                        y: { stacked: true, grid: { display: false } }
+                        x: { stacked: true, ticks: { stepSize: 1, font: { size: 9 } } },
+                        y: { stacked: true, grid: { display: false }, ticks: { font: { size: 9 } } }
                     }
                 }
             });
         }
 
-        // QUẢN LÝ THÔNG TIN HÀNH CHÍNH (SMART FORM)
         function moModalThemCanBo() {
             let frm = document.getElementById("frmCanBo");
             frm.reset();
-            frm.classList.remove('was-validated'); // Xóa viền đỏ cảnh báo (nếu có)
+            frm.classList.remove('was-validated'); 
             
             document.getElementById("formCanBoTitle").innerText = "➕ Thêm Cán Bộ";
             document.getElementById("formIndexDong").value = "";
-            document.getElementById("formChucVu").value = "Cán bộ"; // Mặc định fill sẵn
+            document.getElementById("formChucVu").value = "Cán bộ"; 
             
             let currentDvFilter = document.getElementById("dropdownDonVi").value;
             if(currentDvFilter !== "all") {
@@ -711,7 +733,7 @@
             document.getElementById("formChucVu").value = globalData[indexDong][2];
             document.getElementById("formDonViChinh").value = globalData[indexDong][4];
             
-            capNhatGoiYDoiTo(); // Update list Đội/tổ tương ứng với Đơn vị
+            capNhatGoiYDoiTo(); 
             let doiToTruoc = globalData[indexDong][3];
             document.getElementById("formDoiTo").value = doiToTruoc ? doiToTruoc : "-";
             
@@ -791,32 +813,66 @@
             
             var soThangConLai = 12 - soThangDaNhap;
             var deXuatL1 = "", deXuatL2 = "", deXuatL3 = "";
+            var sL4_violation = sL4_KL + sL4_VP;
+            var sL4_health = sL4_TS + sL4_OM;
             
-            if (sL4_KL > 0) {
-                var thongBaoKhoa = "Không khả thi (Đã phát sinh tháng xếp Phân loại 4 do bị kỷ luật). Tự động hạ xuống xếp loại Không hoàn thành nhiệm vụ.";
-                deXuatL1 = deXuatL2 = deXuatL3 = thongBaoKhoa;
+            // 1. Phân loại 1 (Hoàn thành xuất sắc nhiệm vụ)
+            // Quy định: Có ít nhất 04 tháng xếp loại 1 trở lên. Không quá 02 tháng xếp loại 3. Các tháng còn lại đạt mức xếp loại 2 trở lên.
+            if (sL4_violation > 0) {
+                deXuatL1 = "❌ <b>Không khả thi</b>: Đã phát sinh tháng xếp Phân loại 4 do vi phạm/kỷ luật.";
+            } else if (sL3 > 2) {
+                deXuatL1 = `❌ <b>Không khả thi</b>: Đã có <b>${sL3} tháng Phân loại 3</b> (vượt quá giới hạn tối đa 02 tháng).`;
+            } else if (sL4_health > 0) {
+                deXuatL1 = `❌ <b>Không khả thi</b>: Phát sinh tháng nghỉ chế độ xếp Phân loại 4. Quy chế yêu cầu các tháng còn lại phải đạt mức Phân loại 2 trở lên.`;
             } else {
-                if (sL4_VP > 0 || sL3 > 2) {
-                    deXuatL1 = "Không khả thi (Đã phát sinh Phân loại 4 do vi phạm chủ quan hoặc vượt quá 02 tháng Phân loại 3).";
-                } else {
-                    var canL1 = Math.max(0, 4 - sL1);
-                    if (canL1 > soThangConLai) deXuatL1 = `Không đủ thời gian (Cần thêm ${canL1} tháng Phân loại 1, nhưng chỉ còn ${soThangConLai} tháng).`;
-                    else deXuatL1 = `Trong ${soThangConLai} tháng tới: Cần đạt tối thiểu <b>${canL1} tháng Phân loại 1</b>, còn lại từ Phân loại 2 trở lên. Tối đa thêm <b>${2 - sL3} tháng Phân loại 3</b>. Không để xảy ra vi phạm.`;
-                }
+                var canL1 = Math.max(0, 4 - sL1);
+                var maxL3Allowed = Math.max(0, 2 - sL3);
                 
-                if (sL4_VP > 0) {
-                    deXuatL2 = "Không khả thi (Đã có tháng xếp Phân loại 4 do vi phạm lỗi chủ quan).";
+                if (canL1 > soThangConLai) {
+                    deXuatL1 = `❌ <b>Không đủ thời gian</b>: Cần ít nhất <b>${canL1} tháng Phân loại 1</b> nữa, nhưng chỉ còn ${soThangConLai} tháng.`;
                 } else {
-                    var canL12 = Math.max(0, 7 - (sL1 + sL2));
-                    if (canL12 > soThangConLai) deXuatL2 = `Không đủ thời gian (Cần thêm ${canL12} tháng đạt từ Phân loại 2 trở lên, chỉ còn ${soThangConLai} tháng).`;
-                    else deXuatL2 = `Trong ${soThangConLai} tháng tới: Cần phấn đấu thêm <b>${canL12} tháng đạt từ Phân loại 2 trở lên</b>. Không để xảy ra vi phạm.`;
+                    deXuatL1 = `✔️ <b>Khả thi!</b> Trong ${soThangConLai} tháng tới, đồng chí cần phấn đấu:
+                    <ul class="mb-0 mt-1 ps-3 text-start">
+                        <li>Đạt tối thiểu <b>${canL1} tháng Phân loại 1</b>.</li>
+                        <li>Tất cả các tháng khác phải từ <b>Phân loại 2 trở lên</b>.</li>
+                        <li>Tối đa cả năm không vượt quá <b>${maxL3Allowed} tháng Phân loại 3</b>.</li>
+                        <li>Tuyệt đối không để bị xếp Phân loại 4.</li>
+                    </ul>`;
                 }
-                
-                if (sL4_VP > 2) {
-                    deXuatL3 = "Không khả thi (Số tháng Phân loại 4 do vi phạm đã vượt mức 02 tháng).";
+            }
+            
+            // 2. Phân loại 2 (Hoàn thành tốt nhiệm vụ)
+            // Quy định: Có ít nhất 07 tháng xếp loại 2 trở lên. Không có tháng nào xếp loại 4 do vi phạm không đến mức xử lý kỷ luật (4-VP = 0).
+            if (sL4_violation > 0) {
+                deXuatL2 = "❌ <b>Không khả thi</b>: Đã phát sinh tháng xếp Phân loại 4 do vi phạm (4-VP) hoặc kỷ luật (4-KL).";
+            } else {
+                var canL2 = Math.max(0, 7 - (sL1 + sL2));
+                if (canL2 > soThangConLai) {
+                    deXuatL2 = `❌ <b>Không đủ thời gian</b>: Cần đạt ít nhất <b>${canL2} tháng Phân loại 2 trở lên</b> nữa, nhưng chỉ còn ${soThangConLai} tháng.`;
                 } else {
-                    deXuatL3 = `Trong ${soThangConLai} tháng tới: Yêu cầu đạt <b>từ Phân loại 3 trở lên</b>. Cho phép thêm tối đa <b>${2 - sL4_VP} tháng Phân loại 4 do vi phạm hành chính</b>.`;
+                    deXuatL2 = `✔️ <b>Khả thi!</b> Trong ${soThangConLai} tháng tới, đồng chí cần phấn đấu:
+                    <ul class="mb-0 mt-1 ps-3 text-start">
+                        <li>Đạt thêm ít nhất <b>${canL2} tháng xếp Phân loại 2 trở lên</b> (Phân loại 1 hoặc 2).</li>
+                        <li>Các tháng còn lại phải đạt Phân loại 3 trở lên.</li>
+                        <li>Tuyệt đối không có tháng nào xếp Phân loại 4 do vi phạm.</li>
+                    </ul>`;
                 }
+            }
+            
+            // 3. Phân loại 3 (Hoàn thành nhiệm vụ)
+            // Quy định: Không quá 02 tháng xếp loại 4 do vi phạm không đến mức xử lý kỷ luật. Các tháng còn lại phải đạt mức xếp loại 3 trở lên.
+            if (sL4_KL > 0) {
+                deXuatL3 = "❌ <b>Không khả thi</b>: Đã có tháng xếp Phân loại 4 do bị xử lý kỷ luật (4-KL) - Tự động xếp Phân loại 4 cả năm.";
+            } else if (sL4_VP > 2) {
+                deXuatL3 = `❌ <b>Không khả thi</b>: Đã có <b>${sL4_VP} tháng Phân loại 4 do vi phạm (4-VP)</b> (vượt quá giới hạn tối đa 02 tháng).`;
+            } else {
+                var maxVPAllowed = Math.max(0, 2 - sL4_VP);
+                deXuatL3 = `✔️ <b>Khả thi!</b> Trong ${soThangConLai} tháng tới, đồng chí cần đạt:
+                <ul class="mb-0 mt-1 ps-3 text-start">
+                    <li>Đạt từ <b>Phân loại 3 trở lên</b> ở tất cả các tháng còn lại.</li>
+                    <li>Cho phép xuất hiện thêm tối đa <b>${maxVPAllowed} tháng Phân loại 4 do vi phạm (4-VP)</b> nếu bất khả kháng.</li>
+                    <li>Tuyệt đối không để bị xử lý kỷ luật (Phân loại 4-KL).</li>
+                </ul>`;
             }
 
             var tongL4 = sL4_KL + sL4_VP + sL4_TS + sL4_OM;
@@ -827,28 +883,28 @@
             var alertSucKhoeHtml = "";
             if (sL4_TS > 0 || sL4_OM > 0) {
                 alertSucKhoeHtml = `
-                    <div class="alert alert-warning py-2 mb-3 shadow-sm" style="font-size:0.85rem;">
-                        <i class="bi bi-heart-pulse-fill text-danger"></i> <b>Chính sách ưu đãi:</b> Đồng chí có:
-                        <ul class="mb-0 mt-1 ps-3">
+                    <div class="alert alert-warning py-1 px-2 mb-2 shadow-sm" style="font-size:0.75rem;">
+                        <i class="bi bi-heart-pulse-fill text-danger"></i> <b>Chính sách đặc thù (nghỉ thai sản/ốm đau):</b> Đồng chí có:
+                        <ul class="mb-0 mt-0.5 ps-3">
                             ${sL4_TS > 0 ? `<li><b>${sL4_TS} tháng</b> nghỉ thai sản</li>` : ''}
                             ${sL4_OM > 0 ? `<li><b>${sL4_OM} tháng</b> nghỉ ốm kéo dài</li>` : ''}
                         </ul>
-                        (Không bị tính là vi phạm kỷ luật).
+                        Các tháng nghỉ đặc thù xếp Phân loại 4 không bị tính là vi phạm kỷ luật của đơn vị.
                     </div>
                 `;
             }
             
             document.getElementById("txtModalBody").innerHTML = `
-                <div class="mb-4"><b>Hiện trạng tích lũy hằng tháng:</b> <span class="badge bg-secondary p-2 fs-6 mt-1">${tichLuyHienTai}</span></div>
-                <div class="alert alert-info py-2"><i class="bi bi-calendar2-check-fill text-primary"></i> Thời gian còn lại của năm: <b>${soThangConLai} tháng</b>.</div>
+                <div class="mb-2"><b>Hiện trạng tích lũy hằng tháng:</b> <span class="badge bg-secondary p-1.5 fs-7 mt-0.5">${tichLuyHienTai}</span></div>
+                <div class="alert alert-info py-1 px-2 mb-2" style="font-size:0.75rem;"><i class="bi bi-calendar2-check-fill text-danger"></i> Thời gian còn lại của năm: <b>${soThangConLai} tháng</b>.</div>
                 ${alertSucKhoeHtml}
-                <hr>
-                <h6 class="text-success fw-bold mt-3"><i class="bi bi-award-fill"></i> ĐỂ ĐẠT PHÂN LOẠI 1 (XUẤT SẮC):</h6>
-                <div class="alert alert-success border-start border-success border-3 shadow-sm">${deXuatL1}</div>
-                <h6 class="text-primary fw-bold mt-4"><i class="bi bi-award"></i> ĐỂ ĐẠT PHÂN LOẠI 2 (TỐT):</h6>
-                <div class="alert alert-primary border-start border-primary border-3 shadow-sm">${deXuatL2}</div>
-                <h6 class="text-warning fw-bold mt-4"><i class="bi bi-hand-thumbs-up"></i> ĐỂ ĐẠT PHÂN LOẠI 3 (HOÀN THÀNH):</h6>
-                <div class="alert alert-warning text-dark border-start border-warning border-3 shadow-sm">${deXuatL3}</div>
+                <hr class="my-2">
+                <h6 class="text-success fw-bold mt-2 mb-1" style="font-size: 0.8rem;"><i class="bi bi-award-fill"></i> ĐỂ ĐẠT PHÂN LOẠI 1 (XUẤT SẮC):</h6>
+                <div class="alert alert-success border-start border-success border-3 py-1.5 px-2 shadow-sm mb-2" style="font-size:0.75rem;">${deXuatL1}</div>
+                <h6 class="text-primary fw-bold mt-2 mb-1" style="font-size: 0.8rem;"><i class="bi bi-award"></i> ĐỂ ĐẠT PHÂN LOẠI 2 (TỐT):</h6>
+                <div class="alert alert-primary border-start border-primary border-3 py-1.5 px-2 shadow-sm mb-2" style="font-size:0.75rem;">${deXuatL2}</div>
+                <h6 class="text-warning fw-bold mt-2 mb-1" style="font-size: 0.8rem;"><i class="bi bi-hand-thumbs-up"></i> ĐỂ ĐẠT PHÂN LOẠI 3 (HOÀN THÀNH):</h6>
+                <div class="alert alert-warning text-dark border-start border-warning border-3 py-1.5 px-2 shadow-sm" style="font-size:0.75rem;">${deXuatL3}</div>
             `;
             
             new bootstrap.Modal(document.getElementById('popupPhuongHuong')).show();
